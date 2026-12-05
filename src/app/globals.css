@@ -1,0 +1,4 @@
+@import "tailwindcss";
+:root { --leaf: #14532d; --amber: #f59e0b; }
+html { scroll-behavior: smooth; }
+body { background: #fffbeb; color: #1c1917; font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif; }
