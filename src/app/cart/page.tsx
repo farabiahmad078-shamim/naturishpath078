@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { ArrowRight, PartyPopper } from 'lucide-react';
 import { useCart } from '@/lib/cart';
 import { formatTk } from '@/data/products';
 import ProductImage from '@/components/ProductImage';
@@ -24,8 +25,8 @@ export default function CartPage() {
           <h2 className="font-extrabold text-green-900 text-lg">অর্ডার সারাংশ</h2>
           <div className="flex justify-between mt-3 text-sm"><span>সাবটোটাল</span><span>{formatTk(total)}</span></div>
           <div className="flex justify-between mt-1 text-sm"><span>ডেলিভারি</span><span>চেকআউটে হিসাব হবে</span></div>
-          {total >= 2000 ? <p className="text-green-700 text-sm font-bold mt-2">🎉 অভিনন্দন! ফ্রি ডেলিভারি পাবেন।</p> : <p className="text-sm text-stone-500 mt-2">আর {formatTk(2000 - total)}-এর পণ্য নিলে ফ্রি ডেলিভারি!</p>}
-          <Link href="/checkout" className="block text-center mt-5 bg-amber-500 text-green-950 font-bold py-3 rounded-xl">চেকআউট করুন →</Link>
+          {total >= 2000 ? <p className="flex items-center gap-1.5 text-green-700 text-sm font-bold mt-2"><PartyPopper size={16} /> অভিনন্দন! ফ্রি ডেলিভারি পাবেন।</p> : <p className="text-sm text-stone-500 mt-2">আর {formatTk(2000 - total)}-এর পণ্য নিলে ফ্রি ডেলিভারি!</p>}
+          <Link href="/checkout" className="mt-5 flex items-center justify-center gap-1.5 bg-amber-500 text-green-950 font-bold py-3 rounded-xl transition hover:bg-amber-400">চেকআউট করুন <ArrowRight size={17} /></Link>
           <Link href="/shop" className="block text-center mt-2 text-green-900 font-bold text-sm">আরও কিনুন</Link>
         </div>
       </div>

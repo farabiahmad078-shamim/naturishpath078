@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { Check } from 'lucide-react';
 import { getOrders, Order } from '@/lib/cart';
 import { formatTk } from '@/data/products';
 export default function Track() {
@@ -23,7 +24,7 @@ export default function Track() {
           <div className="mt-4 space-y-1 text-sm">{order.items.map(({ product: p, qty }) => <div key={p.slug} className="flex justify-between"><span>{p.name} × {qty}</span><span>{formatTk(p.price * qty)}</span></div>)}</div>
           <hr className="my-3" />
           <div className="flex justify-between font-extrabold"><span>মোট</span><span>{formatTk(order.total)}</span></div>
-          <div className="mt-4 flex gap-2 text-xs font-bold"><span className="bg-green-900 text-white px-3 py-1.5 rounded-full">✓ গ্রহণ করা হয়েছে</span><span className="bg-amber-100 px-3 py-1.5 rounded-full">প্যাকিং</span><span className="bg-stone-100 px-3 py-1.5 rounded-full">ডেলিভারি</span></div>
+          <div className="mt-4 flex gap-2 text-xs font-bold"><span className="flex items-center gap-1 bg-green-900 text-white px-3 py-1.5 rounded-full"><Check size={13} /> গ্রহণ করা হয়েছে</span><span className="bg-amber-100 px-3 py-1.5 rounded-full">প্যাকিং</span><span className="bg-stone-100 px-3 py-1.5 rounded-full">ডেলিভারি</span></div>
         </div>
       ) : null}
     </div>

@@ -1,4 +1,54 @@
 @import "tailwindcss";
-:root { --leaf: #14532d; --amber: #f59e0b; }
+
+:root {
+  --leaf: #14532d;
+  --leaf-bright: #58b11f;
+  --leaf-soft: #e9f7dd;
+  --amber: #f59e0b;
+  --cream: #fbf8ef;
+  --ink: #1c1917;
+}
+
 html { scroll-behavior: smooth; }
-body { background: #fffbeb; color: #1c1917; font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: #bbf7d0; color: #14532d; }
+
+/* ---- Scroll reveal: cards zoom in gently as they enter the viewport ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px) scale(0.965);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.hero-float { animation: hero-float 5s ease-in-out infinite; }
+
+@keyframes soft-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+.soft-pulse { animation: soft-pulse 2.6s ease-in-out infinite; }
+
+/* Thin elegant scrollbar for horizontal strips */
+.strip-scroll { scrollbar-width: none; }
+.strip-scroll::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-float, .soft-pulse { animation: none; }
+  html { scroll-behavior: auto; }
+}
